@@ -1,0 +1,23 @@
+[package]
+name = "oxidt-icons"
+version = "0.1.0"
+edition = "2024"
+rust-version = "1.95"
+description = "113 original SVG icons for Rust, with optional Topcoat and Dioxus bindings"
+license = "MIT"
+repository = "https://github.com/oxidt/oxidt-icons"
+keywords = ["svg", "icons", "dioxus", "topcoat", "ui"]
+categories = ["gui", "web-programming"]
+include = ["src/**", "icons/*.svg", "LICENSE", "README.md"]
+
+[features]
+topcoat = ["dep:topcoat-icon", "dep:topcoat-view"]
+dioxus = ["dep:dioxus"]
+
+[dependencies]
+topcoat-icon = { version = "0.12.1", optional = true }
+topcoat-view = { version = "0.12.1", optional = true }
+dioxus = { version = "0.7", default-features = false, features = ["macro", "html", "signals", "hooks"], optional = true }
+
+[package.metadata.docs.rs]
+all-features = true
