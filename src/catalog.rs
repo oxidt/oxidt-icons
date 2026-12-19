@@ -120,4 +120,14 @@ icons! {
     FLAG "flag";
     WORKFLOW "workflow";
     BOLT "bolt";
+    // Terminal
+    TERMINAL "terminal";
+    SPLIT_BELOW "split-below";
+    NEW_TAB "new-tab";
+    COLLAPSE "collapse";
+    PASTE "paste";
+    // Controls
+    PLAY "play";
+    PAUSE "pause";
+    LOCK_OPEN "lock-open";
 }
