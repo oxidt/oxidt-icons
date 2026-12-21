@@ -1,9 +1,9 @@
 [package]
 name = "oxidt-icons"
-version = "0.1.2"
+version = "0.1.3"
 edition = "2024"
 rust-version = "1.95"
-description = "151 original SVG icons for Rust, with optional Topcoat and Dioxus bindings"
+description = "230 original SVG icons for Rust, with optional Topcoat and Dioxus bindings"
 license = "MIT"
 repository = "https://github.com/oxidt/oxidt-icons"
 keywords = ["svg", "icons", "dioxus", "topcoat", "ui"]
