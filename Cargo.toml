@@ -1,6 +1,6 @@
 [package]
 name = "oxidt-icons"
-version = "0.1.4"
+version = "0.1.5"
 edition = "2024"
 rust-version = "1.95"
 description = "238 original SVG icons for Rust, with optional Topcoat and Dioxus bindings"

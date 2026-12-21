@@ -3,10 +3,10 @@
 238 original SVG icons for interfaces, on a 20 × 20 grid. Each icon inherits
 the text color. The Rust crate has no dependencies by default.
 
-![All 238 Oxidt icons](https://raw.githubusercontent.com/oxidt/oxidt-icons/v0.1.4/preview.svg)
+![All 238 Oxidt icons](https://raw.githubusercontent.com/oxidt/oxidt-icons/v0.1.5/preview.svg)
 
-[SVG files](https://github.com/oxidt/oxidt-icons/tree/v0.1.4/icons) ·
-[Download ZIP](https://github.com/oxidt/oxidt-icons/releases/download/v0.1.4/oxidt-icons-0.1.4.zip) ·
+[SVG files](https://github.com/oxidt/oxidt-icons/tree/v0.1.5/icons) ·
+[Download ZIP](https://github.com/oxidt/oxidt-icons/releases/download/v0.1.5/oxidt-icons-0.1.5.zip) ·
 [Rust API](https://docs.rs/oxidt-icons)
 
 ## Rust
