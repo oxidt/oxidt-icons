@@ -245,4 +245,13 @@ icons! {
     PILL "pill";
     PAW "paw";
     WASHING_MACHINE "washing-machine";
+    // Feedback & insights
+    STAR_FILLED "star-filled";
+    REPLY "reply";
+    BRUSH "brush";
+    SLIDERS "sliders";
+    PIE_CHART "pie-chart";
+    MEH "meh";
+    WINDOWS "windows";
+    CLIPBOARD_LIST "clipboard-list";
 }
