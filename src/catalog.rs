@@ -130,4 +130,35 @@ icons! {
     PLAY "play";
     PAUSE "pause";
     LOCK_OPEN "lock-open";
+    // Actions and status
+    DOWNLOAD "download";
+    UPLOAD "upload";
+    LOG_IN "log-in";
+    PANEL_LEFT "panel-left";
+    CAMERA "camera";
+    MIC "mic";
+    LANGUAGES "languages";
+    PLUG "plug";
+    CREDIT_CARD "credit-card";
+    COINS "coins";
+    PACKAGE "package";
+    FOLDER "folder";
+    IMAGE "image";
+    GIT_BRANCH "git-branch";
+    BUG "bug";
+    ROCKET "rocket";
+    MEGAPHONE "megaphone";
+    CALENDAR_PLUS "calendar-plus";
+    STICKY_NOTE "sticky-note";
+    HAND "hand";
+    INFO "info";
+    BAN "ban";
+    SHIELD "shield";
+    LIFE_BUOY "life-buoy";
+    ACTIVITY "activity";
+    TRENDING_UP "trending-up";
+    HEART "heart";
+    STAR "star";
+    THUMBS_UP "thumbs-up";
+    THUMBS_DOWN "thumbs-down";
 }
