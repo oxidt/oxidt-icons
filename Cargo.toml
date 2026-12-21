@@ -13,6 +13,7 @@ include = ["src/**", "icons/*.svg", "LICENSE", "README.md"]
 [features]
 topcoat = ["dep:topcoat-icon", "dep:topcoat-view"]
 dioxus = ["dep:dioxus"]
+motion = []
 
 [dependencies]
 topcoat-icon = { version = "0.12.1", optional = true }

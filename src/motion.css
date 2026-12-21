@@ -1,0 +1,29 @@
+/* Oxidt Icons motion. Plays once when the surrounding control is hovered or
+   focused; only the loader keeps moving. */
+.oxi { overflow: visible; transform-box: view-box; transform-origin: 50% 50%; }
+:is(a, button, summary, [role="button"]):is(:hover, :focus-visible) .oxi { animation: var(--oxi) var(--oxi-t, .6s) var(--oxi-e, ease-in-out) 1 both; }
+.oxi-ring { --oxi: oxi-ring; --oxi-t: .8s; transform-origin: 50% 10%; }
+.oxi-spin { --oxi: oxi-spin; --oxi-t: .7s; --oxi-e: cubic-bezier(.4, 0, .2, 1); }
+.oxi-turn { --oxi: oxi-turn; --oxi-t: .35s; --oxi-e: cubic-bezier(.3, 1.6, .6, 1); }
+.oxi-nudge { --oxi: oxi-nudge; --oxi-t: .5s; }
+.oxi-left { --oxi-x: -3px; }
+.oxi-up { --oxi-x: 0px; --oxi-y: -2px; }
+.oxi-down { --oxi-x: 0px; --oxi-y: 2px; }
+.oxi-up-right { --oxi-x: 2px; --oxi-y: -2px; }
+.oxi-beat { --oxi: oxi-beat; --oxi-t: .7s; }
+.oxi-wiggle { --oxi: oxi-wiggle; --oxi-t: .5s; }
+.oxi-blink { --oxi: oxi-blink; --oxi-t: .4s; }
+.oxi-twinkle { --oxi: oxi-twinkle; --oxi-t: .8s; }
+.oxi-draw { --oxi: none; }
+:is(a, button, summary, [role="button"]):is(:hover, :focus-visible) .oxi-draw path[stroke] { stroke-dasharray: 1 2; animation: oxi-draw .6s ease-out both; }
+.oxi-loop { animation: oxi-spin 1.1s linear infinite !important; }
+@keyframes oxi-ring { 15% { rotate: 14deg } 35% { rotate: -12deg } 55% { rotate: 8deg } 75% { rotate: -4deg } }
+@keyframes oxi-spin { to { rotate: 360deg } }
+@keyframes oxi-turn { to { rotate: 90deg } }
+@keyframes oxi-nudge { 45% { translate: var(--oxi-x, 3px) var(--oxi-y, 0) } }
+@keyframes oxi-beat { 20% { scale: 1.18 } 40% { scale: 1 } 60% { scale: 1.12 } }
+@keyframes oxi-wiggle { 25% { rotate: -9deg } 50% { rotate: 8deg } 75% { rotate: -4deg } }
+@keyframes oxi-blink { 50% { scale: 1 .15 } }
+@keyframes oxi-twinkle { 35% { scale: .75; opacity: .45 } 70% { scale: 1.12; opacity: 1 } }
+@keyframes oxi-draw { from { stroke-dashoffset: 1.1 } to { stroke-dashoffset: 0 } }
+@media (prefers-reduced-motion: reduce) { .oxi, .oxi path { animation: none !important; stroke-dasharray: none !important } }

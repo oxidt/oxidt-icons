@@ -60,6 +60,27 @@ Icons are decorative. Give icon-only buttons an accessible label.
 For inline SVGs outside Rust, copy the file contents into the page to inherit
 the surrounding color.
 
+## Motion
+
+49 icons can move when their button or link is hovered or focused: the bell
+rings, the check draws itself, arrows nudge. It is off by default, needs no
+JavaScript and respects the "reduce motion" system setting. Only `loader`
+moves all the time.
+
+```toml
+oxidt-icons = { version = "0.1", features = ["dioxus", "motion"] }
+```
+
+Add `oxidt_icons::MOTION_CSS` to the page once. In Dioxus, set `animated`:
+
+```rust,ignore
+document::Style { {oxidt_icons::MOTION_CSS} }
+button { Icon { name: "bell", animated: true } }
+```
+
+Elsewhere, put the classes from `oxidt_icons::motion("bell")` on the `<svg>`.
+It returns `None` for icons without a motion.
+
 ## Contributing
 
 Add the SVG under `icons/` using the existing wrapper and a final newline.

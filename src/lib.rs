@@ -1,7 +1,7 @@
 //! Original 20 × 20 icons that inherit the surrounding text color.
 //!
 //! Use [`svg`] for SVG bodies, enable `topcoat` for `IconData` constants
-//! or enable `dioxus` for the `Icon` component.
+//! or enable `dioxus` for the `Icon` component. `motion` adds hover animations.
 //!
 //! ```
 //! assert_eq!(oxidt_icons::svg::get("table"), Some(oxidt_icons::svg::TABLE));
@@ -48,20 +48,68 @@ macro_rules! icons {
 
 include!("catalog.rs");
 
+/// Styles for the classes from [`motion()`]. Add them to the page once.
+#[cfg(feature = "motion")]
+pub const MOTION_CSS: &str = include_str!("motion.css");
+
+/// CSS classes that animate an icon while its control is hovered or focused.
+/// Icons that look better still return `None`.
+#[cfg(feature = "motion")]
+pub fn motion(name: &str) -> Option<&'static str> {
+    Some(match name {
+        "bell" | "alarm-clock" => "oxi oxi-ring",
+        "refresh" | "compass" => "oxi oxi-spin",
+        "add" | "close" => "oxi oxi-turn",
+        "arrow-right" | "right" | "log-in" | "log-out" | "skip-forward" => "oxi oxi-nudge",
+        "arrow-left" | "left" | "reply" | "restore" => "oxi oxi-nudge oxi-left",
+        "arrow-up" | "up" | "upload" | "thumbs-up" => "oxi oxi-nudge oxi-up",
+        "arrow-down" | "down" | "download" | "thumbs-down" => "oxi oxi-nudge oxi-down",
+        "send" | "rocket" | "open" => "oxi oxi-nudge oxi-up-right",
+        "heart" | "star" | "star-filled" => "oxi oxi-beat",
+        "check" | "circle-check" | "badge-check" | "trending-up" | "trending-down" | "activity"
+        | "heart-pulse" => "oxi oxi-draw",
+        "trash" | "edit" | "brush" | "eraser" | "wrench" | "key" | "hand" | "gift" => {
+            "oxi oxi-wiggle"
+        }
+        "show" => "oxi oxi-blink",
+        "sparkles" | "bolt" | "lightbulb" => "oxi oxi-twinkle",
+        "loader" => "oxi oxi-loop",
+        _ => return None,
+    })
+}
+
 #[cfg(feature = "dioxus")]
 use dioxus::prelude::*;
+
+#[cfg(feature = "dioxus")]
+#[derive(Props, Clone, PartialEq)]
+pub struct IconProps {
+    #[props(into)]
+    name: String,
+    #[props(default = 20)]
+    size: u32,
+    #[props(default, into)]
+    class: String,
+    /// Animate on hover and focus. Needs [`MOTION_CSS`] on the page.
+    #[cfg(feature = "motion")]
+    #[props(default)]
+    animated: bool,
+}
 
 /// A decorative icon. Put the accessible label on the surrounding control.
 /// Only bundled SVG paths are rendered.
 #[cfg(feature = "dioxus")]
-#[component]
-pub fn Icon(
-    name: String,
-    #[props(default = 20)] size: u32,
-    #[props(default)] class: String,
-) -> Element {
-    let Some(body) = svg::get(&name) else {
+#[allow(non_snake_case)]
+pub fn Icon(props: IconProps) -> Element {
+    let Some(body) = svg::get(&props.name) else {
         return rsx! {};
+    };
+    let size = props.size;
+    let class = props.class;
+    #[cfg(feature = "motion")]
+    let class = match motion(&props.name) {
+        Some(motion) if props.animated => format!("{motion} {class}"),
+        _ => class,
     };
     rsx! {
         svg {
@@ -104,5 +152,27 @@ mod tests {
             assert!(paths.starts_with("<path ") && paths.contains("currentColor"));
         }
         assert!(svg::get("<script>").is_none());
+    }
+
+    #[cfg(feature = "motion")]
+    #[test]
+    fn motion_classes_are_styled() {
+        for &(name, paths) in svg::ALL {
+            let Some(classes) = motion(name) else {
+                continue;
+            };
+            for class in classes.split(' ') {
+                assert!(MOTION_CSS.contains(&format!(".{class} ")), "{class}");
+            }
+            // Drawing scales its dashes by the path length.
+            assert_eq!(
+                classes.contains("oxi-draw"),
+                paths.contains("pathLength"),
+                "{name}"
+            );
+        }
+        // Names that `motion` lists must exist.
+        let count = svg::ALL.iter().filter(|(n, _)| motion(n).is_some()).count();
+        assert_eq!(count, 49);
     }
 }
